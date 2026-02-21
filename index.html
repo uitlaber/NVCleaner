@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:;" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NVCleaner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Заголовок окна -->
+  <header class="titlebar" id="titlebar">
+    <div class="titlebar-left">
+      <div class="logo">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+          <path
+            d="M9.8 2.3v2.17a7.8 7.8 0 0 0-4.2 2.34L3.75 5.5A10.22 10.22 0 0 1 9.8 2.3zm4.4 0v2.17a7.8 7.8 0 0 1 4.2 2.34l1.85-1.31A10.22 10.22 0 0 0 14.2 2.3zM2.85 6.6l1.85 1.31A7.7 7.7 0 0 0 4 12c0 1.49.42 2.88 1.14 4.07L3.3 17.38A10.1 10.1 0 0 1 2 12c0-1.95.55-3.78 1.5-5.33l-.65-.07zm18.3 0l-.65.07A10.07 10.07 0 0 1 22 12c0 1.95-.55 3.78-1.5 5.33l.65.07-1.85 1.31A7.7 7.7 0 0 0 20 12c0-1.49-.42-2.88-1.14-4.07l1.84-1.33zM12 4.2A7.8 7.8 0 1 1 4.2 12 7.8 7.8 0 0 1 12 4.2zm0 2a5.8 5.8 0 1 0 0 11.6 5.8 5.8 0 0 0 0-11.6z"
+            fill="#76b900" />
+        </svg>
+        <span class="logo-text">NV<span class="accent">Cleaner</span></span>
+      </div>
+    </div>
+    <div class="titlebar-right">
+      <button class="titlebar-btn" id="btn-minimize" title="Свернуть">
+        <svg width="12" height="12" viewBox="0 0 12 12">
+          <rect y="5" width="12" height="2" fill="currentColor" />
+        </svg>
+      </button>
+      <button class="titlebar-btn" id="btn-maximize" title="Развернуть">
+        <svg width="12" height="12" viewBox="0 0 12 12">
+          <rect x="1" y="1" width="10" height="10" stroke="currentColor" stroke-width="1.5" fill="none" />
+        </svg>
+      </button>
+      <button class="titlebar-btn btn-close" id="btn-close" title="Закрыть">
+        <svg width="12" height="12" viewBox="0 0 12 12">
+          <path d="M1 1l10 10M11 1L1 11" stroke="currentColor" stroke-width="1.5" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Основной контент -->
+  <main class="main-content">
+    <!-- Герой-секция -->
+    <section class="hero" id="hero-section">
+      <div class="hero-bg-glow"></div>
+      <div class="hero-content">
+        <h1 class="hero-title">
+          Очистка файлов <span class="accent">NVIDIA</span>
+        </h1>
+        <p class="hero-subtitle">
+          Удалите старые установщики, кэш драйверов и временные файлы, чтобы освободить место на диске
+        </p>
+        <button class="btn-primary" id="btn-scan">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <span>Сканировать систему</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Сканирование (прогресс) -->
+    <section class="scanning-section hidden" id="scanning-section">
+      <div class="scanning-animation">
+        <div class="scan-ring"></div>
+        <div class="scan-ring ring-2"></div>
+        <div class="scan-ring ring-3"></div>
+        <svg class="scan-icon" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#76b900" stroke-width="2">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+      </div>
+      <p class="scanning-text">Сканирование системы...</p>
+      <p class="scanning-path" id="scanning-path"></p>
+    </section>
+
+    <!-- Результаты -->
+    <section class="results-section hidden" id="results-section">
+      <div class="results-header">
+        <div class="results-summary">
+          <div class="summary-card">
+            <span class="summary-value" id="total-size">0 МБ</span>
+            <span class="summary-label">Найдено</span>
+          </div>
+          <div class="summary-card">
+            <span class="summary-value" id="total-categories">0</span>
+            <span class="summary-label">Категорий</span>
+          </div>
+          <div class="summary-card">
+            <span class="summary-value" id="selected-size">0 МБ</span>
+            <span class="summary-label">Выбрано</span>
+          </div>
+        </div>
+        <div class="results-actions">
+          <button class="btn-secondary" id="btn-rescan">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+              <path d="M3 3v5h5" />
+              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+              <path d="M21 21v-5h-5" />
+            </svg>
+            Пересканировать
+          </button>
+          <button class="btn-danger" id="btn-clean" disabled>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 6h18" />
+              <path d="M8 6V4h8v2" />
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+              <path d="M10 11v6" />
+              <path d="M14 11v6" />
+            </svg>
+            Очистить выбранное
+          </button>
+        </div>
+      </div>
+
+      <div class="categories-grid" id="categories-grid">
+        <!-- Карточки добавляются динамически -->
+      </div>
+    </section>
+
+    <!-- Секция "Очистка завершена" -->
+    <section class="done-section hidden" id="done-section">
+      <div class="done-animation">
+        <svg class="checkmark" width="80" height="80" viewBox="0 0 80 80">
+          <circle class="checkmark-circle" cx="40" cy="40" r="36" fill="none" stroke="#76b900" stroke-width="3" />
+          <path class="checkmark-check" d="M24 42l10 10 22-24" fill="none" stroke="#76b900" stroke-width="3" />
+        </svg>
+      </div>
+      <h2 class="done-title">Очистка завершена!</h2>
+      <p class="done-subtitle" id="done-message">Освобождено 0 МБ</p>
+      <button class="btn-primary" id="btn-scan-again">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        <span>Сканировать снова</span>
+      </button>
+    </section>
+  </main>
+
+  <!-- Футер -->
+  <footer class="footer">
+    <span class="footer-text">NVCleaner v1.0.0 — Безопасная очистка файлов NVIDIA</span>
+  </footer>
+
+  <script src="renderer.js"></script>
+</body>
+
+</html>
